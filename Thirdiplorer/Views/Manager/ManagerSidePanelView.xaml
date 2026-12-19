@@ -1,0 +1,137 @@
+<UserControl x:Class="Thirdiplorer.Views.Manager.ManagerSidePanelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:shell="clr-namespace:Thirdiplorer.Views.Shell">
+    <!--
+        Manager 화면 왼쪽 — 확장자 필터. 칩을 누르면 필터가 켜지고 꺼지며, 칩의 ×(또는 오른쪽 버튼 메뉴)로 지운다.
+        켜진 칩이 하나라도 있으면 파일 목록 · 검색 결과에 그 확장자의 파일만 남는다(폴더는 그대로).
+    -->
+    <Border BorderThickness="0,0,1,0" BorderBrush="{StaticResource PanelBorderBrush}" Background="{StaticResource PanelBackgroundBrush}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- 머리글 "Extension Filter (켜진 수/전체 수)". -->
+            <shell:PanelHeaderView MinWidth="200">
+                <shell:PanelHeaderView.Title>
+                    <MultiBinding StringFormat="Extension Filter ({0}/{1})">
+                        <Binding Path="Extensions.ActiveCount"/>
+                        <Binding Path="Extensions.Entries.Count"/>
+                    </MultiBinding>
+                </shell:PanelHeaderView.Title>
+            </shell:PanelHeaderView>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <ItemsControl ItemsSource="{Binding Extensions.Entries}" Margin="0,4,0,4">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="5" Background="{StaticResource ChipBackgroundBrush}" Height="30" MinWidth="175" BorderBrush="White" Cursor="Hand"
+                                    ToolTip="눌러서 필터 켜기 / 끄기"
+                                    Tag="{Binding DataContext.Extensions, RelativeSource={RelativeSource AncestorType=ItemsControl}}">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="BorderThickness" Value="0"/>
+                                        <Setter Property="Effect" Value="{StaticResource GlowOff}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                <Setter Property="BorderThickness" Value="1"/>
+                                                <Setter Property="Effect" Value="{StaticResource GlowWhite}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <Border.InputBindings>
+                                    <MouseBinding Gesture="LeftClick"
+                                                  Command="{Binding DataContext.Extensions.ToggleCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                  CommandParameter="{Binding}"/>
+                                </Border.InputBindings>
+                                <Grid>
+                                    <TextBlock VerticalAlignment="Center" Margin="24,3" TextTrimming="CharacterEllipsis" TextAlignment="Center" FontWeight="Bold" FontSize="12" Text="{Binding Name}" Foreground="White"/>
+                                    <!-- 지우기. 버튼이 누름을 먼저 처리하므로 칩의 켜고 끄기로 번지지 않는다. -->
+                                    <Button HorizontalAlignment="Right" Width="22" Content="×" FontSize="14" Foreground="White" Cursor="Arrow" ToolTip="이 확장자 지우기"
+                                            Command="{Binding DataContext.Extensions.RemoveCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                            CommandParameter="{Binding}">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="Face" Background="Transparent">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="Face" Property="Background" Value="{StaticResource ListHoverBrush}"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+                                </Grid>
+                                <Border.ContextMenu>
+                                    <!-- ContextMenu는 별도 트리라 조상을 찾지 못한다. PlacementTarget의 Tag로 ViewModel을 넘겨받는다. -->
+                                    <ContextMenu DataContext="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource Self}}">
+                                        <MenuItem Header="삭제" Command="{Binding RemoveCommand}" CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                    </ContextMenu>
+                                </Border.ContextMenu>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <!-- 칩이 하나도 없을 때의 사용법. -->
+            <TextBlock Grid.Row="1" Margin="8,0" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" IsHitTestVisible="False"
+                       Foreground="{StaticResource TextLightBrush}" Opacity="0.8"
+                       Text="확장자를 아래 칸에 넣고&#x0a;Add를 누르세요.&#x0a;&#x0a;칩을 누르면 필터가&#x0a;켜지고 꺼집니다.">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Extensions.HasEntries}" Value="True">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+
+            <!-- 추가 입력칸. Enter 또는 Add로 칩을 만든다. "jpg, png gif"처럼 여러 개를 한 번에 넣을 수 있다. -->
+            <Grid Grid.Row="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="24"/>
+                    <RowDefinition Height="30"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="ExtensionBox" Grid.ColumnSpan="2" VerticalContentAlignment="Center"
+                         Text="{Binding Extensions.NewExtensionText, UpdateSourceTrigger=PropertyChanged}"
+                         ToolTip="추가할 확장자. 쉼표나 띄어쓰기로 여러 개를 한 번에 넣을 수 있습니다">
+                    <TextBox.InputBindings>
+                        <KeyBinding Key="Enter" Command="{Binding Extensions.AddCommand}"/>
+                    </TextBox.InputBindings>
+                </TextBox>
+                <TextBlock Grid.ColumnSpan="2" Text="예: jpg, png" Margin="5,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False" Foreground="#FF9A9A9A">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Text, ElementName=ExtensionBox}" Value="">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+                <Button Grid.Row="1" Grid.Column="0" Content="Add" Command="{Binding Extensions.AddCommand}" ToolTip="입력한 확장자 추가 (Enter)"/>
+                <Button Grid.Row="1" Grid.Column="1" Content="모두 끄기" Command="{Binding Extensions.DisableAllCommand}" ToolTip="켜진 필터를 모두 끄기 (칩은 남습니다)"/>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

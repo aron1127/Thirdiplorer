@@ -1,0 +1,34 @@
+<UserControl x:Class="Thirdiplorer.Views.Manager.SearchToolView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:shell="clr-namespace:Thirdiplorer.Views.Shell">
+    <!--
+        검색 도구 — 일치 방식(처음 단어부터 | 중간 단어 포함)과 하위 폴더 포함.
+        검색 결과를 보고 있을 때 바꾸면 MainViewModel이 새 조건으로 다시 찾는다.
+    -->
+    <Grid>
+        <shell:PanelHeaderView Title="Search"/>
+        <StackPanel Margin="0,35,0,0" VerticalAlignment="Top">
+            <DockPanel Margin="0,5">
+                <TextBlock DockPanel.Dock="Left" Width="62" Margin="8,0,0,0" Text="일치 방식" Style="{StaticResource ToolSectionText}"/>
+                <ItemsControl ItemsSource="{Binding Manager.MatchChoices}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Rows="1"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Style="{StaticResource ChoiceButton}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </DockPanel>
+
+            <Button DataContext="{Binding Manager.SubfolderToggle}" Style="{StaticResource ToggleButtonStyle}" Margin="0,10"/>
+
+            <TextBlock Margin="10,14,10,0" TextWrapping="Wrap" Style="{StaticResource ToolSectionText}"
+                       Text="검색 결과에도 숨긴 항목 · 목록 표시 · 확장자 필터 설정이 똑같이 적용됩니다. 검색칸에서 Esc를 누르면 폴더 목록으로 돌아갑니다."/>
+        </StackPanel>
+    </Grid>
+</UserControl>

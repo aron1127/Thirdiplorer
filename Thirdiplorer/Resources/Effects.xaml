@@ -1,0 +1,19 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--
+        도구 버튼과 칩의 "켜짐"·"잠김" 광채. 테마 색을 따라가지 않는 고정 신호라 색을 리터럴로 둔다.
+        Effect는 Freezable이고 애니메이션하지 않으므로 여러 요소가 공유해도 된다.
+    -->
+
+    <!-- 켜짐: 흰 광채. -->
+    <DropShadowEffect x:Key="GlowWhite" ShadowDepth="0" Color="White" BlurRadius="10" Opacity="1"/>
+
+    <!-- 잠김 경고: 빨간 광채. 잠금 버튼(ToolStyles.xaml의 LockButton)이 쓴다. -->
+    <DropShadowEffect x:Key="GlowRed" ShadowDepth="0" Color="Red" BlurRadius="10" Opacity="1"/>
+
+    <!-- 꺼짐. Opacity가 0이라 보이지 않는다 — DataTrigger가 켜질 때 GlowWhite로 갈아 끼우는 짝이다. -->
+    <DropShadowEffect x:Key="GlowOff" ShadowDepth="0" Color="White" BlurRadius="10" Opacity="0"/>
+
+    <!-- 입력 창의 그림자. -->
+    <DropShadowEffect x:Key="DialogShadow" ShadowDepth="0" BlurRadius="14" Opacity="0.33"/>
+</ResourceDictionary>

@@ -1,0 +1,40 @@
+<UserControl x:Class="Thirdiplorer.Views.Sharing.FtpToolbarView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--
+        FTP 도구 버튼. 설명은 Tag에 두고 툴팁으로 보인다. 접속 전에는 명령이 막혀 흐리게 보이고,
+        툴팁이 먼저 접속하라고 알린다(PanelButton이 비활성에서도 툴팁을 보인다).
+    -->
+    <StackPanel>
+        <StackPanel.Resources>
+            <Style TargetType="Button" BasedOn="{StaticResource PanelButton}">
+                <Setter Property="Margin" Value="0,4,0,0"/>
+                <Setter Property="ToolTip" Value="{Binding Tag, RelativeSource={RelativeSource Self}}"/>
+                <Style.Triggers>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="ToolTip" Value="먼저 위의 Server Login에서 서버에 접속하여 주십시오"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+        </StackPanel.Resources>
+        <Button Content="Parent Folder" Margin="0" Command="{Binding Sharing.ParentFolderCommand}" Tag="서버의 상위 폴더로 가기"/>
+        <Button Content="Address Check" Command="{Binding Sharing.AddressCheckCommand}" Tag="고른 항목의 서버 경로 보기"/>
+        <Button Content="Upload" Command="{Binding Sharing.UploadCommand}" Tag="파일 목록에서 고른 파일 · 폴더를 지금 서버 폴더로 올리기 (끌어다 놓아도 됩니다)"/>
+        <Button Content="Download" Command="{Binding Sharing.DownloadCommand}" Tag="서버에서 고른 파일 · 폴더를 파일 목록의 폴더로 내려받기 (끌어다 놓아도 됩니다)"/>
+        <!-- 짝을 이루는 두 버튼은 한 줄에 둔다(위의 Connect | Disconnect처럼). 버튼이 한 줄 늘어도 창의 최소 높이 안에 다 들어온다. -->
+        <Grid Margin="0,4,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="6"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button Content="Select All" Margin="0" Command="{Binding Sharing.SelectAllCommand}" Tag="서버 목록 모두 선택 (Ctrl+A)"/>
+            <Button Grid.Column="2" Content="DeSelect" Margin="0" Command="{Binding Sharing.ClearSelectionCommand}" Tag="서버 목록 선택 해제"/>
+        </Grid>
+        <Button Content="Open" Command="{Binding Sharing.OpenFolderCommand}" Tag="고른 폴더로 들어가기 (두 번 눌러도 됩니다)"/>
+        <Button Content="Remove" Command="{Binding Sharing.DeleteCommand}" Tag="서버에서 고른 항목 지우기 (되돌릴 수 없습니다)"/>
+        <Button Content="Rename" Command="{Binding Sharing.RenameCommand}" Tag="고른 항목의 이름 바꾸기 (F2)"/>
+        <Button Content="New Folder" Command="{Binding Sharing.CreateFolderCommand}" Tag="지금 서버 폴더에 새 폴더 만들기 (Ctrl+Shift+N)"/>
+        <Button Content="Refresh" Command="{Binding Sharing.RefreshCommand}" Tag="서버 목록 다시 읽기"/>
+    </StackPanel>
+</UserControl>

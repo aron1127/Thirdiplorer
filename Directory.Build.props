@@ -1,0 +1,15 @@
+<Project>
+
+  <!-- 솔루션의 모든 프로젝트(앱 · 테스트)가 함께 쓰는 속성. 프로젝트별 속성은 각 csproj에 둔다. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+
+    <!-- 경고 0을 빌드가 지킨다. 새 경고가 나면 그 자리에서 실패한다. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,70 @@
+<UserControl x:Class="Thirdiplorer.Views.Sharing.FtpLoginView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:shell="clr-namespace:Thirdiplorer.Views.Shell">
+    <!--
+        FTP 접속칸: 주소 · 포트 · 아이디 · 비밀번호. 비밀번호 칸에서 Enter를 쳐도 접속한다.
+        주소 · 포트 · 아이디는 마지막으로 접속에 성공한 값이 다음 실행 때 채워져 있다(비밀번호는 저장하지 않는다).
+    -->
+    <UserControl.Resources>
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextLightBrush}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="6,0,0,0"/>
+        </Style>
+        <Style x:Key="FieldBox" TargetType="Control">
+            <Setter Property="Height" Value="27.5"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="{StaticResource InputBackgroundBrush}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="13.5"/>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <shell:PanelHeaderView Title="Server Login"/>
+        <!-- 어느 칸에서든 Enter를 치면 접속한다(KeyDown은 안쪽 입력칸에서 여기로 올라온다). -->
+        <Grid Margin="0,47.5,0,0" VerticalAlignment="Top" KeyDown="OnFieldKeyDown">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="58"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="주소" Style="{StaticResource FieldLabel}"/>
+            <TextBox Grid.Row="0" Grid.Column="1" Style="{StaticResource FieldBox}"
+                     Text="{Binding Sharing.Host, UpdateSourceTrigger=PropertyChanged}" ToolTip="서버 주소 (예: ftp.example.com 또는 192.168.0.10)"/>
+
+            <TextBlock Grid.Row="1" Text="포트" Style="{StaticResource FieldLabel}" Margin="6,12,0,0"/>
+            <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource FieldBox}" Margin="0,12,0,0"
+                     Text="{Binding Sharing.Port, UpdateSourceTrigger=PropertyChanged}" ToolTip="포트 (보통 21)"/>
+
+            <TextBlock Grid.Row="2" Text="아이디" Style="{StaticResource FieldLabel}" Margin="6,12,0,0"/>
+            <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource FieldBox}" Margin="0,12,0,0"
+                     Text="{Binding Sharing.User, UpdateSourceTrigger=PropertyChanged}" ToolTip="아이디 (익명 접속이면 anonymous)"/>
+
+            <!-- PasswordBox.Password는 보안상 바인딩할 수 없어 접속할 때 코드비하인드가 직접 넘긴다. -->
+            <TextBlock Grid.Row="3" Text="비밀번호" Style="{StaticResource FieldLabel}" Margin="6,12,0,0"/>
+            <PasswordBox x:Name="PasswordInput" Grid.Row="3" Grid.Column="1" Style="{StaticResource FieldBox}" Margin="0,12,0,0"
+                         ToolTip="비밀번호 (저장하지 않습니다). Enter로 접속"/>
+        </Grid>
+
+        <!-- 접속하면 다른 서버로 다시 접속할 수도 있고, 끊기는 접속해 있을 때만 눌린다. -->
+        <Grid VerticalAlignment="Bottom" Height="27.5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="6"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button Content="Connect" FontSize="13.5" Foreground="#FF1E1E1E" Background="YellowGreen" Click="OnConnectClick"
+                    ToolTip="입력한 서버에 접속"/>
+            <Button Grid.Column="2" Content="Disconnect" FontSize="13.5" Height="27.5" Style="{StaticResource PanelButton}"
+                    Command="{Binding Sharing.DisconnectCommand}" ToolTip="서버와의 연결 끊기"/>
+        </Grid>
+    </Grid>
+</UserControl>

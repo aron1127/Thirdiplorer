@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Thirdiplorer/Thirdiplorer.csproj" />
+  <Project Path="Thirdiplorer.Tests/Thirdiplorer.Tests.csproj" />
+</Solution>

@@ -1,0 +1,25 @@
+<local:DialogWindow x:Class="Thirdiplorer.Views.Dialogs.ConfirmDialogView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Thirdiplorer.Views.Dialogs"
+        Title="Thirdiplorer" MinWidth="420" MaxWidth="560"
+        FocusManager.FocusedElement="{Binding ElementName=YesButton}">
+    <!-- 확인 창. 되돌릴 수 없는 작업(덮어쓰기·삭제) 앞에서 쓴다. Enter는 예, Esc는 아니오다. -->
+    <Border Style="{StaticResource PreviewFrameStyle}">
+        <Border.Background>
+            <SolidColorBrush Color="{StaticResource OverlayBackground}" Opacity="0.7"/>
+        </Border.Background>
+        <StackPanel Margin="0,5">
+            <TextBox x:Name="MessageText" MinHeight="26" MaxHeight="400" Padding="4,2"
+                     BorderThickness="0" TextWrapping="Wrap" IsReadOnly="True"
+                     VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Center"
+                     Foreground="{StaticResource ControlBackgroundBrush}" Background="{StaticResource TextLightBrush}"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                <Button x:Name="YesButton" Content="예" Style="{StaticResource DialogButton}" Margin="0,0,5,0" IsDefault="True" Click="OnYesClick"/>
+                <Button x:Name="YesToAllButton" Content="모두 예" Style="{StaticResource DialogButton}" Margin="0,0,5,0" Click="OnYesToAllClick"/>
+                <Button x:Name="NoToAllButton" Content="모두 아니오" Style="{StaticResource DialogButton}" Margin="0,0,5,0" Click="OnNoToAllClick"/>
+                <Button x:Name="NoButton" Content="아니오" Style="{StaticResource DialogButton}" Background="Red" Click="OnNoClick"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</local:DialogWindow>

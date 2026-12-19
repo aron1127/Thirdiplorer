@@ -1,0 +1,18 @@
+<local:PreviewWindowBase x:Class="Thirdiplorer.Views.Preview.ImageViewerView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Thirdiplorer.Views.Preview"
+        Title="이미지 미리보기">
+    <!-- 창 크기는 코드비하인드가 그림 크기(작업 영역을 넘으면 줄인 크기)에 맞춰 정한다. ←/→로 같은 목록의 앞뒤 그림을 본다. -->
+    <Grid>
+        <Grid.Background>
+            <SolidColorBrush Color="{StaticResource OverlayBackground}" Opacity="0.7"/>
+        </Grid.Background>
+        <Image Source="{Binding Image.Bitmap}" Stretch="Uniform" Margin="45,25,30,25" RenderOptions.BitmapScalingMode="HighQuality"/>
+        <!-- 그림 아래 여백에 들어가는 설명("이름 · 3/12"). 창이 좁으면 줄여 쓴다. -->
+        <TextBlock Text="{Binding Caption}" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="45,0,30,7"
+                   Foreground="{StaticResource TextLightBrush}" FontSize="11" TextTrimming="CharacterEllipsis" IsHitTestVisible="False"/>
+        <Border Style="{StaticResource PreviewFrameStyle}"/>
+        <Button Style="{StaticResource PreviewCloseButtonStyle}" Click="OnCloseButtonClick"/>
+    </Grid>
+</local:PreviewWindowBase>

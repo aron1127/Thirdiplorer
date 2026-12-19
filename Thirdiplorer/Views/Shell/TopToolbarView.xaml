@@ -1,0 +1,22 @@
+<UserControl x:Class="Thirdiplorer.Views.Shell.TopToolbarView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- 상단 단축 버튼. MainViewModel.TopButtons 목록을 같은 모양의 버튼으로 찍어낸다. -->
+    <ItemsControl ItemsSource="{Binding TopButtons}">
+        <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal"/>
+            </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+            <DataTemplate>
+                <Button Content="{Binding Label}"
+                        Command="{Binding Command}"
+                        ToolTip="{Binding ToolTip}"
+                        MinWidth="56" Height="20" Padding="6,0" Margin="0,0,10,0"
+                        Foreground="White" Background="{StaticResource InputBackgroundBrush}"/>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
+</UserControl>

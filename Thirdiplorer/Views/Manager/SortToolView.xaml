@@ -1,0 +1,45 @@
+<UserControl x:Class="Thirdiplorer.Views.Manager.SortToolView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:shell="clr-namespace:Thirdiplorer.Views.Shell">
+    <!--
+        목록 도구 — 정렬 4개, 목록 표시(폴더+파일 | 폴더만 | 파일만), 열기 제한(모두 | 폴더만 | 파일만), 숨긴 항목.
+        정렬 버튼 문구는 지금 상태를 그대로 말하고(▲ 오름차순 / ▼ 내림차순), 파일 목록의 열 머리글과 같은 명령을 쓴다.
+        버튼 모양(SortButton · ChoiceButton · ToggleButtonStyle)은 Resources/ToolStyles.xaml에 있다.
+    -->
+    <UserControl.Resources>
+        <!-- 선택 버튼 한 줄: 앞에 소제목, 뒤에 칸들이 같은 폭으로 나란히. -->
+        <ItemsPanelTemplate x:Key="ChoiceRow">
+            <UniformGrid Rows="1"/>
+        </ItemsPanelTemplate>
+        <DataTemplate x:Key="ChoiceTemplate">
+            <Button Style="{StaticResource ChoiceButton}"/>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid>
+        <shell:PanelHeaderView Title="List View"/>
+        <StackPanel Margin="0,30,0,0" VerticalAlignment="Top">
+            <ItemsControl ItemsSource="{Binding Manager.SortOptions}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Style="{StaticResource SortButton}" Margin="0,5"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <DockPanel Margin="0,10,0,5">
+                <TextBlock DockPanel.Dock="Left" Width="62" Margin="8,0,0,0" Text="목록 표시" Style="{StaticResource ToolSectionText}"/>
+                <ItemsControl ItemsSource="{Binding Manager.VisibilityChoices}" ItemsPanel="{StaticResource ChoiceRow}" ItemTemplate="{StaticResource ChoiceTemplate}"/>
+            </DockPanel>
+
+            <DockPanel Margin="0,5">
+                <TextBlock DockPanel.Dock="Left" Width="62" Margin="8,0,0,0" Text="열기 제한" Style="{StaticResource ToolSectionText}"
+                           ToolTip="여는 것만 막고 선택 · 복사 · 끌기는 막지 않습니다"/>
+                <ItemsControl ItemsSource="{Binding Manager.OpenChoices}" ItemsPanel="{StaticResource ChoiceRow}" ItemTemplate="{StaticResource ChoiceTemplate}"/>
+            </DockPanel>
+
+            <Button DataContext="{Binding Manager.HiddenToggle}" Style="{StaticResource ToggleButtonStyle}" Margin="0,5"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

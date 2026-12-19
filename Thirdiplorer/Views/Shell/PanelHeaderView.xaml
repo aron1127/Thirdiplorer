@@ -1,0 +1,19 @@
+<UserControl x:Class="Thirdiplorer.Views.Shell.PanelHeaderView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:Thirdiplorer.Views.Shell"
+             mc:Ignorable="d"
+             Height="25" VerticalAlignment="Top" HorizontalAlignment="Stretch">
+    <!--
+        패널 머리글 띠(높이 25 · 가운데 정렬 글자). 쓰는 쪽은 문구(Title)만 준다.
+        폭 제약이 필요한 자리는 쓰는 쪽에서 MinWidth를 덧붙인다.
+    -->
+    <Grid Background="{StaticResource HeaderBackgroundBrush}">
+        <TextBlock TextWrapping="Wrap"
+                   Text="{Binding Title, RelativeSource={RelativeSource AncestorType=local:PanelHeaderView}}"
+                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                   Foreground="{StaticResource HeaderTextBrush}"/>
+    </Grid>
+</UserControl>

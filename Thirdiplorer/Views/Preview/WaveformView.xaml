@@ -1,0 +1,22 @@
+<UserControl x:Class="Thirdiplorer.Views.Preview.WaveformView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Canvas x:Name="PART_Canvas" VerticalAlignment="Top" HorizontalAlignment="Left"
+                MouseLeftButtonDown="OnCanvasMouseLeftButtonDown" Background="{StaticResource OverlayBackgroundBrush}" Height="160" Width="700">
+            <Path x:Name="PART_Path">
+                <Path.Style>
+                    <Style TargetType="Path">
+                        <Setter Property="Fill" Value="Yellow"/>
+                        <Setter Property="Stroke" Value="Transparent"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Canvas}}}" Value="True">
+                                <Setter Property="Fill" Value="LightYellow"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Path.Style>
+            </Path>
+        </Canvas>
+    </Grid>
+</UserControl>

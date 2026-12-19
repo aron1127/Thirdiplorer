@@ -1,0 +1,79 @@
+<UserControl x:Class="Thirdiplorer.Views.Shell.StatusBarView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+        <!-- 창 바탕 위에 바로 쓰는 글자. 배경색이 밝으면 어두운 글자로 바뀐다(ThemeToolViewModel.TextOnBackgroundBrush). -->
+        <Style x:Key="StatusText" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Foreground" Value="{Binding ThemeTool.TextOnBackgroundBrush}"/>
+            <Setter Property="Margin" Value="0,9,0,-3"/>
+        </Style>
+    </UserControl.Resources>
+    <!--
+        창 맨 아래 표시줄. 높이(22)와 아래 붙임은 MainWindow가 정한다.
+        글자가 칸 아래로 3px 내려와 있어(StatusText의 Margin) 여기서 자르면 g · j · p의 꼬리가 잘린다. 자르지 않는다 —
+        아래는 창의 바깥 여백이라 가릴 것이 없다.
+    -->
+    <Grid>
+        <StackPanel Margin="105,0,0,0" Orientation="Horizontal">
+            <!-- 폴더 이름은 칸(80)을 넘으면 줄이고, 전체는 툴팁으로 보인다. -->
+            <Grid Width="80">
+                <TextBlock Text="{Binding FileList.FolderName}" ToolTip="{Binding FileList.FolderName}" TextTrimming="CharacterEllipsis" TextAlignment="Right"
+                           Style="{StaticResource StatusText}"/>
+            </Grid>
+            <Grid Margin="10,0,0,0">
+                <TextBlock Text="{Binding Status.Text}" HorizontalAlignment="Left" Style="{StaticResource StatusText}"/>
+            </Grid>
+            <!-- 작업 전체가 얼마나 됐는지. 양을 아는 작업(복사·이동 · FTP 전송) 중에만 보이고, 평소에는 자리도 차지하지 않는다. -->
+            <ProgressBar Width="120" Height="6" Margin="10,6,0,0" VerticalAlignment="Center" Minimum="0" Maximum="1"
+                         Value="{Binding Status.ProgressFraction, Mode=OneWay}"
+                         Visibility="{Binding Status.HasProgressBar, Converter={StaticResource BoolToVisibility}}"
+                         Foreground="YellowGreen" Background="{StaticResource InputBackgroundBrush}" BorderThickness="0"/>
+            <!-- 복사·이동 · FTP 올리기/내려받기 중에만 보인다. 눌러도 쓰던 파일은 지워지고 이미 끝난 항목은 남는다(Esc와 같다). -->
+            <Button Content="취소" Command="{Binding CancelOperationCommand}" ToolTip="진행 중인 복사·이동 · FTP 전송 멈추기 (Esc)"
+                    Visibility="{Binding CanCancel, Converter={StaticResource BoolToVisibility}}"
+                    MinWidth="40" Height="16" Padding="6,0" Margin="10,6,0,0" VerticalAlignment="Center" FontSize="11"
+                    Foreground="White" Background="{StaticResource InputBackgroundBrush}"/>
+            <!-- 선택 요약("3 Selected · 12.4MB"). 선택이 없으면 빈 문자열이라 자리만 남는다. -->
+            <Grid Margin="16,0,0,0">
+                <TextBlock Text="{Binding FileList.SelectionText}" HorizontalAlignment="Left" Style="{StaticResource StatusText}"/>
+            </Grid>
+        </StackPanel>
+
+        <!--
+            Manager 설정 때문에 목록에서 빠진 항목이 있다는 표시("필터: .txt · 폴더만"). 누르면 Manager로 간다.
+            기본 상태면 빈 문자열이라 숨는다.
+        -->
+        <Button HorizontalAlignment="Right" Margin="0,6,40,0" VerticalAlignment="Center" Cursor="Hand"
+                Command="{Binding ShowManagerCommand}" ToolTip="목록에서 일부 항목을 빼고 있습니다. 눌러서 Manager에서 바꾸기">
+            <Button.Style>
+                <Style TargetType="Button">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding FilterSummary}" Value="">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Button.Style>
+            <Button.Template>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Face" Background="{StaticResource HitTestTransparentBrush}" Padding="6,0">
+                        <TextBlock Text="{Binding FilterSummary}" FontSize="11" FontWeight="Bold" VerticalAlignment="Center"
+                                   Foreground="{Binding ThemeTool.TextOnBackgroundBrush}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Face" Property="Background" Value="{StaticResource ListHoverBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+
+        <Border BorderBrush="#FF313131" BorderThickness="1" HorizontalAlignment="Right" Margin="0,6,16,0" Width="12" Height="12" VerticalAlignment="Top"/>
+    </Grid>
+</UserControl>

@@ -1,0 +1,23 @@
+<local:PreviewWindowBase x:Class="Thirdiplorer.Views.Preview.FolderInfoView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Thirdiplorer.Views.Preview"
+        Title="폴더 정보" Height="250" Width="450">
+    <Grid>
+        <Grid.Background>
+            <SolidColorBrush Color="#252525" Opacity="0.7"/>
+        </Grid.Background>
+
+        <Grid Height="25" HorizontalAlignment="Stretch" Background="{StaticResource HeaderBackgroundBrush}" VerticalAlignment="Top">
+            <TextBlock Text="Directory Information" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource HeaderTextBrush}"/>
+        </Grid>
+
+        <TextBlock x:Name="FolderCountText" FontSize="14" Foreground="{StaticResource TextLightBrush}" Margin="35,40,10,185"/>
+        <TextBlock x:Name="FileCountText" FontSize="14" Foreground="{StaticResource TextLightBrush}" Margin="35,85,10,140"/>
+        <TextBlock x:Name="TotalSizeText" FontSize="14" Foreground="{StaticResource TextLightBrush}" Margin="35,130,10,95"/>
+        <TextBox x:Name="PathText" FontSize="14" TextWrapping="Wrap" IsReadOnly="True" Foreground="{StaticResource TextLightBrush}" Background="{StaticResource ControlBackgroundBrush}" Margin="30,175,20,15"/>
+
+        <Border Style="{StaticResource PreviewFrameStyle}"/>
+        <Button Style="{StaticResource PreviewCloseButtonStyle}" Click="OnCloseButtonClick"/>
+    </Grid>
+</local:PreviewWindowBase>

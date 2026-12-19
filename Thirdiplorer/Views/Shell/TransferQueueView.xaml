@@ -1,0 +1,53 @@
+<UserControl x:Class="Thirdiplorer.Views.Shell.TransferQueueView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Thirdiplorer.Views.Shell"
+             x:Name="Root">
+    <!--
+        복사·이동 대기 목록 패널. DataContext는 TransferQueue이고, 머리글 문구는 Title로 받아 뒤에 개수를 붙인다.
+        잘못 담은 줄은 오른쪽 버튼 메뉴나 Delete 키로 뺀다.
+    -->
+    <Grid Background="{StaticResource PanelBackgroundBrush}">
+        <ListView x:Name="QueueList" ItemsSource="{Binding Entries}" BorderBrush="{x:Null}" FocusVisualStyle="{x:Null}" Foreground="{StaticResource TextLightBrush}" Background="{x:Null}" SelectionMode="Extended" Margin="-4,23,-4,0"
+                  PreviewKeyDown="OnQueuePreviewKeyDown">
+            <ListView.Resources>
+                <Style TargetType="{x:Type ListViewItem}">
+                    <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                    <Setter Property="ToolTip" Value="{Binding FullPath}"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="{StaticResource ListHoverBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Foreground" Value="{StaticResource TextDarkBrush}"/>
+                            <Setter Property="Background" Value="{StaticResource TextLightBrush}"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+                <Style TargetType="{x:Type GridViewColumnHeader}" BasedOn="{StaticResource ListColumnHeader}"/>
+            </ListView.Resources>
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Name" Width="100" DisplayMemberBinding="{Binding Name}"/>
+                    <GridViewColumn Header="Type" Width="50" DisplayMemberBinding="{Binding Type}"/>
+                </GridView>
+            </ListView.View>
+            <!-- ContextMenu는 별도 트리지만 DataContext(TransferQueue)는 PlacementTarget에서 이어 받는다. -->
+            <ListView.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="목록에서 빼기" InputGestureText="Del" Command="{Binding RemoveCommand}"
+                              CommandParameter="{Binding PlacementTarget.SelectedItems, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                    <MenuItem Header="모두 비우기" Command="{Binding ClearCommand}"/>
+                </ContextMenu>
+            </ListView.ContextMenu>
+        </ListView>
+        <local:PanelHeaderView>
+            <local:PanelHeaderView.Title>
+                <MultiBinding StringFormat="{}{0} ({1})">
+                    <Binding Path="Title" ElementName="Root"/>
+                    <Binding Path="Entries.Count"/>
+                </MultiBinding>
+            </local:PanelHeaderView.Title>
+        </local:PanelHeaderView>
+    </Grid>
+</UserControl>

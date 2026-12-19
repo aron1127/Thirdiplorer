@@ -1,0 +1,37 @@
+# 지금 코드가 쓰는 모양을 그대로 고정한다. 편집기가 저장할 때 맞추는 기본 서식만 두고,
+# 빌드 경고를 만드는 분석 규칙은 넣지 않는다(빌드는 경고를 오류로 다룬다).
+root = true
+
+[*]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+
+[*.{cs,xaml}]
+indent_size = 4
+
+[*.{csproj,props,targets,slnx,json}]
+indent_size = 2
+
+[*.md]
+# 줄 끝 공백 두 칸은 마크다운의 줄바꿈이다.
+trim_trailing_whitespace = false
+
+[*.cs]
+# 네임스페이스는 블록으로, using은 네임스페이스 밖에 System부터.
+csharp_style_namespace_declarations = block_scoped
+csharp_using_directive_placement = outside_namespace
+dotnet_sort_system_directives_first = true
+
+# 타입은 var 대신 그대로 적는다.
+csharp_style_var_for_built_in_types = false
+csharp_style_var_when_type_is_apparent = false
+csharp_style_var_elsewhere = false
+
+# 중괄호는 새 줄에, 메서드 · 프로퍼티 본문은 블록으로.
+csharp_new_line_before_open_brace = all
+csharp_style_expression_bodied_methods = false
+csharp_style_expression_bodied_properties = false
+csharp_style_expression_bodied_accessors = false

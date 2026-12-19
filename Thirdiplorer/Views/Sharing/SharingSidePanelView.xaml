@@ -1,0 +1,17 @@
+﻿<UserControl x:Class="Thirdiplorer.Views.Sharing.SharingSidePanelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:local="clr-namespace:Thirdiplorer.Views.Sharing"
+             mc:Ignorable="d">
+    <!-- Sharing 화면 왼쪽 세로 패널. 위는 접속칸(246), 아래는 도구 단추(288)로 붙는다. -->
+    <Grid>
+        <Border BorderThickness="0,0,1,0" BorderBrush="{StaticResource PanelBorderBrush}" Background="{StaticResource PanelBackgroundBrush}" Height="246" VerticalAlignment="Top">
+            <local:FtpLoginView/>
+        </Border>
+        <Border BorderThickness="0,0,1,0" BorderBrush="{StaticResource PanelBorderBrush}" Background="{StaticResource PanelBackgroundBrush}" Height="288" VerticalAlignment="Bottom">
+            <local:FtpToolbarView/>
+        </Border>
+    </Grid>
+</UserControl>

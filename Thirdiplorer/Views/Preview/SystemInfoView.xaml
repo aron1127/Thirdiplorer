@@ -1,0 +1,24 @@
+<local:PreviewWindowBase x:Class="Thirdiplorer.Views.Preview.SystemInfoView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Thirdiplorer.Views.Preview"
+        Title="시스템 정보" Height="300" Width="300">
+    <Grid>
+        <Grid.Background>
+            <SolidColorBrush Color="#252525" Opacity="0.7"/>
+        </Grid.Background>
+
+        <Grid Height="25" HorizontalAlignment="Stretch" Background="{StaticResource HeaderBackgroundBrush}" VerticalAlignment="Top">
+            <TextBlock Text="System Information" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource HeaderTextBrush}"/>
+        </Grid>
+
+        <TextBlock x:Name="DriveCountText" FontSize="17" Foreground="{StaticResource TextLightBrush}" Margin="35,50,10,225"/>
+        <TextBlock x:Name="SystemDriveSizeText" FontSize="17" Foreground="{StaticResource TextLightBrush}" Margin="35,100,10,175"/>
+        <TextBlock x:Name="FreeSpaceText" FontSize="17" Foreground="{StaticResource TextLightBrush}" Margin="35,150,10,125"/>
+        <TextBlock x:Name="NetworkText" FontSize="17" Foreground="{StaticResource TextLightBrush}" Margin="35,200,10,75"/>
+        <Button Content="Open System Drive" Foreground="{StaticResource TextLightBrush}" Background="{StaticResource ControlBackgroundBrush}" Click="OnOpenSystemDriveClick" Margin="35,243,20,22"/>
+
+        <Border Style="{StaticResource PreviewFrameStyle}"/>
+        <Button Style="{StaticResource PreviewCloseButtonStyle}" Click="OnCloseButtonClick"/>
+    </Grid>
+</local:PreviewWindowBase>

@@ -1,0 +1,114 @@
+<UserControl x:Class="Thirdiplorer.Views.Manager.ThemeToolView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:shell="clr-namespace:Thirdiplorer.Views.Shell">
+    <!--
+        배경색 도구. 견본 8개 · R · G · B · 투명도 슬라이더 · 색 코드 입력칸이 모두 ThemeToolViewModel의 같은 값을 본다.
+        견본은 Button 대신 Border라 마우스를 올려도 기본 버튼의 하늘색 강조가 색을 덮지 않는다.
+    -->
+    <UserControl.Resources>
+        <Style x:Key="ChannelLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextLightBrush}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="ChannelSlider" TargetType="Slider">
+            <Setter Property="Minimum" Value="0"/>
+            <Setter Property="Maximum" Value="255"/>
+            <Setter Property="TickFrequency" Value="1"/>
+            <Setter Property="IsSnapToTickEnabled" Value="True"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="6,0"/>
+        </Style>
+        <Style x:Key="ChannelBox" TargetType="TextBox">
+            <Setter Property="Width" Value="44"/>
+            <Setter Property="Height" Value="22"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <shell:PanelHeaderView Title="Background"/>
+
+        <!-- 견본. 지금 배경색과 같은 견본에 흰 테두리가 붙는다. -->
+        <ItemsControl Grid.Row="1" ItemsSource="{Binding ThemeTool.Swatches}" Margin="5,6,5,0">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Rows="1"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Height="32" Margin="3" Background="{Binding Brush}" ToolTip="{Binding ToolTip}" Cursor="Hand" BorderBrush="White">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="BorderThickness" Value="0"/>
+                                <Setter Property="Effect" Value="{StaticResource GlowOff}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                        <Setter Property="BorderThickness" Value="2"/>
+                                        <Setter Property="Effect" Value="{StaticResource GlowWhite}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <Border.InputBindings>
+                            <MouseBinding Gesture="LeftClick"
+                                          Command="{Binding DataContext.ThemeTool.ApplySwatchCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                          CommandParameter="{Binding}"/>
+                        </Border.InputBindings>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <!-- R · G · B · 투명도. 입력칸에 범위 밖 값을 치면 ViewModel이 범위 안으로 되돌린다. -->
+        <Grid Grid.Row="2" Margin="10,2,10,0" VerticalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="44"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="27"/>
+                <RowDefinition Height="27"/>
+                <RowDefinition Height="27"/>
+                <RowDefinition Height="27"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="R" Style="{StaticResource ChannelLabel}"/>
+            <Slider Grid.Row="0" Grid.Column="1" Style="{StaticResource ChannelSlider}" Value="{Binding ThemeTool.BackgroundRed}"/>
+            <TextBox Grid.Row="0" Grid.Column="2" Style="{StaticResource ChannelBox}" Text="{Binding ThemeTool.BackgroundRed, UpdateSourceTrigger=PropertyChanged}"/>
+
+            <TextBlock Grid.Row="1" Text="G" Style="{StaticResource ChannelLabel}"/>
+            <Slider Grid.Row="1" Grid.Column="1" Style="{StaticResource ChannelSlider}" Value="{Binding ThemeTool.BackgroundGreen}"/>
+            <TextBox Grid.Row="1" Grid.Column="2" Style="{StaticResource ChannelBox}" Text="{Binding ThemeTool.BackgroundGreen, UpdateSourceTrigger=PropertyChanged}"/>
+
+            <TextBlock Grid.Row="2" Text="B" Style="{StaticResource ChannelLabel}"/>
+            <Slider Grid.Row="2" Grid.Column="1" Style="{StaticResource ChannelSlider}" Value="{Binding ThemeTool.BackgroundBlue}"/>
+            <TextBox Grid.Row="2" Grid.Column="2" Style="{StaticResource ChannelBox}" Text="{Binding ThemeTool.BackgroundBlue, UpdateSourceTrigger=PropertyChanged}"/>
+
+            <TextBlock Grid.Row="3" Text="투명도" Style="{StaticResource ChannelLabel}" ToolTip="창 배경의 불투명도(%). 너무 낮으면 창이 사라지므로 20%가 가장 낮습니다"/>
+            <Slider Grid.Row="3" Grid.Column="1" Style="{StaticResource ChannelSlider}"
+                    Minimum="{Binding ThemeTool.MinimumOpacityPercent}" Maximum="100" Value="{Binding ThemeTool.OpacityPercent}"/>
+            <TextBox Grid.Row="3" Grid.Column="2" Style="{StaticResource ChannelBox}" Text="{Binding ThemeTool.OpacityPercent, UpdateSourceTrigger=PropertyChanged}"/>
+        </Grid>
+
+        <!-- 색 코드 · 기본값. 색 코드는 Enter를 치거나 입력칸을 떠날 때 적용되고, 틀리면 지금 색으로 돌아간다. -->
+        <DockPanel Grid.Row="3" Margin="10,4,10,8" LastChildFill="False">
+            <TextBlock DockPanel.Dock="Left" Text="색 코드" Style="{StaticResource ChannelLabel}"/>
+            <TextBox DockPanel.Dock="Left" Width="80" Height="22" Margin="10,0,0,0" VerticalContentAlignment="Center" TextAlignment="Center"
+                     Text="{Binding ThemeTool.ColorCode}" KeyDown="OnColorCodeKeyDown" ToolTip="#RRGGBB 꼴로 입력하고 Enter"/>
+            <Button DockPanel.Dock="Right" Content="기본값" Width="70" Height="22" Style="{StaticResource ToolButton}"
+                    Command="{Binding ThemeTool.ResetThemeCommand}" ToolTip="배경색 #545454 · 투명도 100%로 되돌리기"/>
+        </DockPanel>
+    </Grid>
+</UserControl>

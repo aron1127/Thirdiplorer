@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- 대상 프레임워크 · WPF · Nullable · 경고를 오류로 다루기는 ..\Directory.Build.props에 있다. -->
+    <OutputType>WinExe</OutputType>
+    <!-- 트레이 아이콘(System.Windows.Forms.NotifyIcon)에 필요하다. -->
+    <UseWindowsForms>true</UseWindowsForms>
+
+    <RootNamespace>Thirdiplorer</RootNamespace>
+    <AssemblyName>Thirdiplorer</AssemblyName>
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
+
+    <Product>Thirdiplorer</Product>
+    <Description>WPF로 만든 Windows 파일 탐색기</Description>
+    <Copyright>Copyright (c) 2017-2026 Thirdiplorer contributors</Copyright>
+    <Version>1.0.0</Version>
+
+    <!-- 산출물 경로를 bin\Debug\ 로 둔다(기본값은 bin\Debug\net10.0-windows\). -->
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\**\*.png" />
+    <Resource Include="Assets\TrayIcon.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- CSCore 1.2.1.2는 net35-client만 제공해 NU1701(대상 프레임워크 불일치)이 난다. 동작에는 문제가 없어
+         이 참조에만 억제를 건다 — 전역 NoWarn이면 다른 패키지의 같은 경고까지 묻힌다. -->
+    <PackageReference Include="CSCore" Version="1.2.1.2" NoWarn="NU1701" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.11" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="FluentFTP" Version="54.2.0" />
+  </ItemGroup>
+
+</Project>

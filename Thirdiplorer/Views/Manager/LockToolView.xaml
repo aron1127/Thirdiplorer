@@ -1,0 +1,19 @@
+<UserControl x:Class="Thirdiplorer.Views.Manager.LockToolView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:shell="clr-namespace:Thirdiplorer.Views.Shell">
+    <!--
+        잠금 도구 네 개. 버튼 문구 끝이 지금 상태("— 허용" / "— 잠김")이고, 잠기면 빨간 테두리와 광채가 붙는다.
+        버튼 모양(LockButton)은 Resources/ToolStyles.xaml에 있다.
+    -->
+    <Grid>
+        <shell:PanelHeaderView Title="Lock"/>
+        <ItemsControl ItemsSource="{Binding Manager.Locks}" Margin="0,30,0,0" VerticalAlignment="Top">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Button Style="{StaticResource LockButton}" Margin="0,9"/>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </Grid>
+</UserControl>

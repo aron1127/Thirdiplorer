@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        Colors.xaml의 색을 쓰는 브러시. Foreground·Background·BorderBrush는 Color가 아니라 Brush를 받는다.
+        App.xaml에서 Colors.xaml 뒤에 병합해야 한다 — 아래 StaticResource가 먼저 병합된 사전에서 색을 찾는다.
+
+        창 배경 브러시는 여기 두지 않는다. MainWindow가 ThemeToolViewModel의 색에 바인딩한 자기 브러시를 쓴다.
+    -->
+
+    <SolidColorBrush x:Key="TextLightBrush" Color="{StaticResource TextLight}"/>
+    <SolidColorBrush x:Key="TextDarkBrush" Color="{StaticResource TextDark}"/>
+    <SolidColorBrush x:Key="HeaderTextBrush" Color="{StaticResource HeaderText}"/>
+    <SolidColorBrush x:Key="HeaderBackgroundBrush" Color="{StaticResource HeaderBackground}"/>
+    <SolidColorBrush x:Key="InputBackgroundBrush" Color="{StaticResource InputBackground}"/>
+    <SolidColorBrush x:Key="ControlBackgroundBrush" Color="{StaticResource ControlBackground}"/>
+    <SolidColorBrush x:Key="PanelBackgroundBrush" Color="{StaticResource PanelBackground}"/>
+    <SolidColorBrush x:Key="PanelBorderBrush" Color="{StaticResource PanelBorder}"/>
+    <SolidColorBrush x:Key="OverlayBackgroundBrush" Color="{StaticResource OverlayBackground}"/>
+    <SolidColorBrush x:Key="HitTestTransparentBrush" Color="{StaticResource HitTestTransparent}"/>
+    <SolidColorBrush x:Key="ChipBackgroundBrush" Color="{StaticResource ChipBackground}"/>
+    <SolidColorBrush x:Key="DefaultBackgroundBrush" Color="{StaticResource DefaultBackground}"/>
+    <SolidColorBrush x:Key="ListHoverBrush" Color="{StaticResource ListHover}"/>
+
+</ResourceDictionary>
